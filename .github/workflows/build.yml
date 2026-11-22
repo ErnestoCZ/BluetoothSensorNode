@@ -44,6 +44,7 @@ jobs:
           cd ncs
           west update --narrow -o=--depth=1
 
+      # REVIEW(38): CI ist gut aufgesetzt. Nächster Schritt: Unit-Tests (ztest/Twister auf native_sim) für die Umrechnungen aus REVIEW(18) und ein clang-format-Check.
       - name: Build firmware
         working-directory: ncs
         run: |

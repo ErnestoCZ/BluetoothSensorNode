@@ -36,6 +36,7 @@ services:
       postgres:
         condition: service_healthy
 
+  # REVIEW(37): network_mode: host und ports schließen sich aus (ports wird ignoriert). ./pgadmin/servers.json fehlt im Repo. `latest`-Tags auf feste Versionen pinnen. Postgres nur lokal freigeben: "127.0.0.1:5432:5432".
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: pgadmin

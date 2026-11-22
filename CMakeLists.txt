@@ -10,6 +10,7 @@ if (DOXYGEN_FOUND)
         VERBATIM)
 endif()
 
+# REVIEW(34): Projektname noch "nrf5340Playground", in BluetoothSensorNode umbenennen (auch board-name im Overlay).
 project(nrf5340Playground)
 
 add_subdirectory(src/lib)

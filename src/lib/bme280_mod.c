@@ -9,24 +9,29 @@ LOG_MODULE_REGISTER(BME280_MOD);
 
 #define BME280_WORK_QUEUE_PRIORITY 7
 #define BME280_STACK_SIZE 1024
+// REVIEW(11) [Strom]: Gemessen wird alle 10 s, aber prj.conf lässt den BME280 im Normal-Modus mit 500 ms Standby laufen, er misst also dauernd. Besser CONFIG_BME280_MODE_FORCED=y: dann misst er nur bei sensor_sample_fetch().
 #define BME280_WORK_DELAY K_SECONDS(10)
 #define BME280_MUTEX_TIMEOUT K_FOREVER
 #define BME280_NODE DT_ALIAS(env_sensor) 
+// REVIEW(8): Ohne `static` sind bme280_dev und bme280_work_handler im ganzen Programm sichtbar. Alles, was nur in dieser Datei gebraucht wird, `static` machen.
 const struct device* bme280_dev = DEVICE_DT_GET_OR_NULL(BME280_NODE);
 static struct k_work_q bme_work_queue;
 static struct k_work_delayable bme_work_del;
+// REVIEW(12): Bis zur ersten Messung stehen hier 0 °C, 0 kPa, 0 %. Für den Client sieht das wie ein echter Wert aus. Besser ein Feld `bool valid` mitführen und bis dahin "unbekannt" senden.
 static struct bme280_values_t bme280_data = {0.0};
 
 K_SEM_DEFINE(bme280_data_ready_sem,0,1);
 K_MUTEX_DEFINE(bme280_mutex);
 K_THREAD_STACK_DEFINE(bme280_work_queue_stack, BME280_STACK_SIZE);
 void bme280_work_handler(struct k_work* work){
+    // REVIEW(9): `static` ist hier unnötig, normale lokale Variablen reichen.
     static struct sensor_value temp, pres, hum;
     int rc = sensor_sample_fetch(bme280_dev);
     if(rc != 0) {
         LOG_ERR("Failed to execute sensor_sample_fetch()");
         goto reschedule;
     }
+    // REVIEW(10): Rückgabewerte von sensor_channel_get() werden ignoriert. Prüfen und bei Fehler die alten Werte behalten.
     sensor_channel_get(bme280_dev, SENSOR_CHAN_AMBIENT_TEMP, &temp);
     sensor_channel_get(bme280_dev, SENSOR_CHAN_PRESS, &pres);
     sensor_channel_get(bme280_dev, SENSOR_CHAN_HUMIDITY, &hum);
@@ -81,6 +86,7 @@ int bme280_get_latest_data(struct bme280_values_t *dest){
 };
 
 
+// REVIEW(3): siehe main.h, exakter double-Vergleich.
 int bme280_data_has_changed(const struct bme280_values_t *s1, const struct bme280_values_t *s2){
     if(s1 == NULL || s2 == NULL) return -EINVAL;
     

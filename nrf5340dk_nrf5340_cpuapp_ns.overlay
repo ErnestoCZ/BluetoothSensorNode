@@ -1,3 +1,4 @@
+// REVIEW(36): Vorlagen-Kommentare der VS-Code-Extension (Zeilen 1-12) entfernen. ADC-Kanal und SSD1306 sind definiert, aber ungenutzt (CONFIG_ADC aus, kein Display-Treiber). Besser in ein eigenes Overlay für den OLED-Branch auslagern.
 // To get started, press Ctrl+Space to bring up the completion menu and view the available nodes.
 
 // You can also use the buttons in the sidebar to perform actions on nodes.

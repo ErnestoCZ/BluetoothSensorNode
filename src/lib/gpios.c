@@ -26,6 +26,7 @@ static const struct gpio_dt_spec button_stop_adv = GPIO_DT_SPEC_GET(DT_ALIAS(sw1
 
 
 static int init_LEDS(void){
+    // REVIEW(29): `ret` wird bei jedem Schritt überschrieben, frühere Fehler gehen verloren. Außerdem kommt "Success" auch, wenn gpio_pin_configure_dt() fehlschlägt. Nach jedem Aufruf prüfen und bei Fehler sofort zurückgeben.
     int ret = -1;
     if(gpio_is_ready_dt(&led_board_status)){
         ret = gpio_pin_configure_dt(&led_board_status, GPIO_OUTPUT_ACTIVE);
@@ -59,6 +60,7 @@ void button_stop_adv_handler(const struct device *port,
                         stop_adv();
                     };
 
+// REVIEW(30): Taster ohne Entprellung, ein Druck kann mehrfach auslösen. Hier harmlos, sauberer: gpio-keys + CONFIG_INPUT (Entprellung eingebaut) oder eine k_work_delayable mit ca. 50 ms.
 static int init_BUTTONS(void){
     int ret = -1;
     if(gpio_is_ready_dt(&button_start_adv)){
@@ -81,6 +83,7 @@ static int init_BUTTONS(void){
 int init_gpios(void){
 
     int ret = init_LEDS();
+    // REVIEW(29): Das Ergebnis von init_LEDS() wird hier überschrieben.
     ret = init_BUTTONS();
     return ret;
 
