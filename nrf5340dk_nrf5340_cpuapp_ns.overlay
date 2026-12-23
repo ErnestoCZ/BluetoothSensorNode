@@ -20,9 +20,9 @@
         env-sensor = &bme280_sensor;
         oled-display = &ssd1306_display;
     };
-        
+
 };
-    
+
 &adc {
     status = "okay";
     #address-cells = <1>;
@@ -43,6 +43,7 @@
     pinctrl-0 = <&i2c2_default>;
     pinctrl-1 = <&i2c2_sleep>;
     pinctrl-names = "default", "sleep";
+    zephyr,concat-buf-size = <1024>;
     bme280_sensor: bme280@77 {
         compatible = "bosch,bme280";
         reg = <0x77>;
@@ -52,7 +53,8 @@
 
     clock-frequency = <I2C_BITRATE_STANDARD>;
     ssd1306_display: ssd1306fb@3c {
-        compatible = "solomon,ssd1306fb";
+        compatible = "solomon,ssd1306";
+        status = "okay";
         reg = <0x3c>;
         height = <32>;
         width = <128>;
