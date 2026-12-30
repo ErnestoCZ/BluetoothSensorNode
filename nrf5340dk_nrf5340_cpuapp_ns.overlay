@@ -20,6 +20,9 @@
         env-sensor = &bme280_sensor;
         oled-display = &ssd1306_display;
     };
+    chosen {
+		zephyr,display = &ssd1306_display;
+	};
 
 };
 
