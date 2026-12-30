@@ -4,3 +4,4 @@ latex/
 **/*workspace
 # Secrets
 .env
+.vscode
