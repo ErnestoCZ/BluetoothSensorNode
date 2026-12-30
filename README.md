@@ -91,7 +91,6 @@ API-Dokumentation erzeugen: `doxygen Doxyfile`, danach `html/index.html` öffnen
 
 ## Bekannte Probleme
 
-- **Luftdruck:** Der Wert wird in 1 Pa statt in 0,1 Pa gesendet, Standard-Clients zeigen ihn daher 10-mal zu klein an.
 - **Minusgrade:** Die Temperatur wird im Code über `uint16_t` umgewandelt, negative Werte sind dadurch nicht zuverlässig.
 - **Advertising:** Waren alle 5 Plätze belegt, startet das Advertising nach einer Trennung nicht von selbst neu. Abhilfe: `button0` drücken.
 - **Verbindungsfehler:** Ein fehlgeschlagener Verbindungsaufbau kann einen Verbindungsplatz belegen.
