@@ -5,7 +5,8 @@
 #include "lib/gap.h"
 #include "lib/gpios.h"
 #include "lib/bme280_mod.h"
-
+#include "lib/oled.h"
+#include <lvgl.h>
 LOG_MODULE_REGISTER(MAIN);
 
 
@@ -22,6 +23,10 @@ int main(void)
 {
 LOG_INF("App started...");
     int ret;
+    ret = init_display();
+    checkInitStatus(ret,"init_display()");
+    if(ret) return -1;
+
     ret = bt_enable(NULL);
     checkInitStatus(ret,"bt_enable()");
     if(ret) return -1;
@@ -35,7 +40,8 @@ LOG_INF("App started...");
     ret = init_gpios();
     checkInitStatus(ret,"init_gpios()");
     if(ret) return -1;
-    
+
+
     ret = bme280_mod_init();
     checkInitStatus(ret,"bme280_mod_init()");
     if(ret) return -1;
