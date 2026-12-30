@@ -13,7 +13,7 @@ concurrency:
 
 env:
   NCS_VERSION: v3.4.2
-  BOARD: nrf5340dk/nrf5340/cpuapp/ns
+  BOARD: nrf5340dk/nrf5340/cpuapp
 
 jobs:
   compile:
