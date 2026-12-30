@@ -64,7 +64,7 @@ static ssize_t bt_pressure_read_callback(struct bt_conn *conn,
                             struct bme280_values_t data;
                             static uint32_t ble_pressure;
                             ble_pressure = (bme280_get_latest_data(&data) == 0) ?
-                                            (uint32_t)(data.pressure * 1000) :
+                                            (uint32_t)(data.pressure * 10000) :
                                             fake_pressure;
                             return bt_gatt_attr_read(conn,attr,buf,len,offset,&ble_pressure,sizeof(ble_pressure));
                         };
@@ -124,7 +124,7 @@ void ess_notify_pressure(void){
     if(pressure_ccc_notify){
         struct bme280_values_t data;
         if(bme280_get_latest_data(&data) == 0){
-            uint32_t ble_pressure = (uint32_t)(data.pressure * 1000);
+            uint32_t ble_pressure = (uint32_t)(data.pressure * 10000);
             bt_gatt_notify(NULL,&ess_service.attrs[8],&ble_pressure, sizeof(ble_pressure));
         }
     }
